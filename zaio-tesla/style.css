@@ -1,0 +1,547 @@
+/* navigation bar section */
+.logo{
+
+    height:24px;
+    width:120px;
+    color:black;
+} 
+
+.tds-icon-help{
+    height: 32px;
+    width: 32px;
+    color:black;
+}
+.tds-icon-globe{
+    height: 32px;
+    width: 32px;
+    color:black;
+}
+.tds-icon-person{
+    height: 32px;
+    width: 32px;
+    color:black;
+}
+.navbar .navdiv{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height:60px;
+    padding: 0px 45px ;
+
+}
+.navbar .navdiv .links{
+    display:flex;
+    align-items: center;
+    font-family: "Universal Sans Text", -apple-system,Arial,sans-serif;
+    gap: 2vw;
+}
+.navbar .navdiv .links a{
+    text-decoration: none;
+    color: #171A20;
+    font-size: 14px;
+    font-weight: 550;
+    letter-spacing: 0.4px;   
+}
+
+.navbar .navdiv .icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.navbar .navdiv .icons a{
+    padding: 4px;
+    border-radius: 5px;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+.navbar .navdiv .icons a:hover{
+
+    background-color: bisque;
+}
+.navbar .navdiv .links a:hover{
+     
+    background-color: bisque;
+}
+/* 2. Hero Section Container */
+body, html {
+    margin: 0;
+}
+
+.hero-section {
+position: relative;
+    width: 100%;
+    height: 65vh; 
+    overflow: hidden;
+}
+
+.autoplay-slider {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.auto-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; 
+    animation: hero-fade 9s infinite; 
+}
+/* Timing for 3 slides */
+.auto-slide:nth-child(1) { animation-delay: 0s; }
+.auto-slide:nth-child(2) { animation-delay: 3s; }
+.auto-slide:nth-child(3) { animation-delay: 6s; }
+
+@keyframes hero-fade {
+    0% { opacity: 0; }
+    5% { opacity: 1; }   /* Fade in quickly */
+    30% { opacity: 1; }  /* Stay visible */
+    35% { opacity: 0; }  /* Fade out */
+    100% { opacity: 0; } /* Stay hidden until loop restarts */
+}
+.bg-media {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This crops the video to fill the space without stretching */
+    transform: translate(-50%, -50%);
+    z-index: -1; /* Puts video behind the text */
+}
+.content-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    /* Centers everything horizontally */
+    align-items: center; 
+    /* Centers the whole group vertically in the hero section */
+    justify-content: top; 
+    padding-top: 5vh;
+    
+    /* This creates space between the text group and the buttons group */
+    gap: 10px; 
+    
+    color: white;
+    text-align: center;
+    font-family: "Universal Sans Text", sans-serif;
+}
+
+
+.content-overlay header h1 {
+    margin: 0;
+    font-size: 3rem;
+}
+
+.content-overlay header h2 {
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+.btns {
+    display: flex;
+    flex-direction: row; /* Side by side */
+    gap: 12px;          /* Space between buttons */
+    padding: 4px;
+}
+/* 2. Common styling for both buttons */
+.btns button {
+    width: 200px;       
+    height: 40px;
+    border: none;
+    padding: 4px;
+    border-radius: 4px; 
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
+
+.btns button:first-child {
+    background-color: #3e6ae1; 
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+}
+/* Add a hover effect so the user knows it's clickable */
+.btns button:first-child:hover {
+    background-color: #3457b1; 
+}
+/* The Right Button (View Inventory - White) */
+.btns button:last-child {
+    background-color: #ffffff;
+    color: #171a20;
+    padding: 10px 60px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    /* Smooth transition for the color change */
+    transition: background-color 0.3s ease; 
+}
+
+/* Hover state for a "darker white" (Light Grey) */
+.btns button:last-child:hover {
+    /* Tesla often uses a subtle grey like this for the white button hover */
+    background-color: #eeeeee; 
+}
+
+/* Base style for both arrows */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Perfectly centers them vertically */
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+    backdrop-filter: blur(10px);        /* Frosted glass effect */
+    border: none;
+    border-radius: 4%;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+/* Individual positioning */
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* SVG Arrow icons */
+.nav-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+}
+
+/* Hover effect */
+.nav-arrow:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+
+.slider-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 20;
+}
+
+.indicator {
+    width: 50px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.3); /* Dim background */
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: white;
+    animation: progress-fill 9s infinite;
+}
+
+/* Sync the bars with the slides */
+.indicator:nth-child(1) .progress { animation-delay: 0s; }
+.indicator:nth-child(2) .progress { animation-delay: 3s; }
+.indicator:nth-child(3) .progress { animation-delay: 6s; }
+
+@keyframes progress-fill {
+    0% { width: 0%; }
+    5% { width: 0%; }
+    33% { width: 100%; } /* Fills up during the 3s window */
+    38% { width: 100%; opacity: 0; } /* Reset */
+    100% { width: 0%; opacity: 0; }
+}
+
+
+
+
+
+/* Mega Menu Section*/
+
+/* Container for the link and the menu */
+.nav-item {
+    position: static; /* Important: The menu will be relative to the whole navbar/screen */
+}
+
+/* The actual Mega Menu container */
+.mega-menu {
+    position: absolute;
+    top: 60px; /* Height of your navbar */
+    left: 0;
+    width: 100%;
+    background-color: white;
+    padding: 40px 0;
+    box-shadow: 0px 10px 15px rgba(0,0,0,0.05);
+    z-index: 1000;
+    
+    /* Animation Logic */
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    transform: translateY(-10px);
+}
+
+/* Show menu on hover of the parent .nav-item */
+.nav-item:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Layout inside the menu */
+.mega-menu-content {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    justify-content: space-between;
+}
+
+.models-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    flex: 3;
+}
+
+.model-card {
+    text-align: center;
+}
+
+.model-card img {
+    width: 100%;
+    max-width: 200px;
+}
+
+.model-card h3 {
+    margin: 10px 0 5px;
+    font-size: 16px;
+}
+
+.model-links a {
+    font-size: 12px;
+    color: #5c5e62 !important;
+    text-decoration: underline !important;
+    margin: 0 5px;
+    background: none !important; /* Removes your global link hover background */
+}
+
+.side-list {
+    flex: 1;
+    border-left: 1px solid #e2e2e2;
+    padding-left: 40px;
+}
+
+.side-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.side-list li {
+    margin-bottom: 15px;
+}
+
+.side-list a {
+    font-weight: 500;
+    font-size: 14px;
+}
+/* Model Section */
+
+/* Vertical Spacing */
+.model-section {
+    padding: 80px 0; /* Creates the space between Hero and Footer */
+    background-color: #fff;
+}
+
+/* The slider track */
+.model-slider-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    gap: 20px;
+    padding: 0 10%;
+    scrollbar-width: none;
+}
+
+.slider-wrapper{
+    position: relative; /* Arrows stick to this, not the whole page */
+    width: 100%;
+}
+/* Styling the buttons to be visible and professional */
+.global-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centers them vertically on the car */
+    
+    /* Look and Feel */
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.5); /* Frosted white */
+    backdrop-filter: blur(10px);          /* Blurs the image behind it */
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Text/Arrow Styling */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #171a20;
+    font-size: 32px;
+    font-weight: 300;
+    text-decoration: none;
+    
+    /* Border and Shape */
+    border-radius: 4px;
+    z-index: 100;
+    transition: background-color 0.3s ease;
+}
+
+.global-button:hover {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Specific Positioning */
+.prev { left: 12%; }
+.next { right: 2%; }
+/* Individual Card */
+.mauto-slide {
+    position: relative;
+    flex: 0 0 80%; /* Width of the card */
+    scroll-snap-align: center;
+    border-radius: 12px;
+    height: 70vh;
+    overflow: hidden;
+}
+.slider-media {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Text and Buttons inside the Card */
+.m-content {
+    position: absolute;
+    height:500;
+    top: 40px;
+    left: 40px;
+    z-index: 2;
+    color: #ffffff;
+    font-family: "Universal Sans Text", -apple-system,Arial,sans-serif;
+}
+.m-category p{ font-weight: bold; font-size: 25px; margin: 0; }
+.m-content h1{ font-size: 40px; margin:0; width:200px;  top: 410px; position: absolute;}
+
+.m-btns {
+    position: absolute;
+    width: 250px;
+    top: 475px; 
+    /* right: 40px; */
+    display: flex;
+     gap: 12px; 
+}
+.m-btn-blue{
+    background: #3e6ae1;color: white;border: none; padding: 10px;border-radius: 4px;
+}
+.m-btn-white{
+background: white;color: #171a20;border: none;padding:  10px;border-radius: 4px;
+
+}
+
+.btn-slider{
+    z-index: 2;
+}
+
+/*Footer Section*/
+
+/* Container to ensure the footer stays at the bottom of the screen */
+.footer-section {
+    /* position: fixed; */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding-bottom: 20px; /* Space from the very edge */
+}
+
+/* Base navigation styles */
+.tds-footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Hide the "Footer menu" heading visually but keep it for screen readers */
+.footer-h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Layout for the list items */
+ul[data-region="footer"] {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual item spacing and typography */
+.tds-footer-item {
+    margin: 0 12px;
+    padding: 8px 0;
+}
+
+.tds-footer-item a {
+    color: #393c41; /* Tesla's signature grey-black */
+    text-decoration: none;
+    font-family: 'Gotham SS', 'Arial', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.tds-footer-item a:hover {
+    color: #000; 
+}
+
+/* Responsive: Hide specific items on small mobile screens */
+@media (max-width: 600px) {
+    .tds--hideon-phone-only {
+        display: none;
+    }
+    
+    .tds-footer-item {
+        margin: 0 8px;
+    }
+    
+    .tds-footer-item a {
+        font-size: 12px;
+    }
+}
+
